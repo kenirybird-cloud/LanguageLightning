@@ -19,6 +19,7 @@ export function ProgressSidebar({
   completedStages, 
   currentStage, 
   stageNames,
+  stageResources,
   onExportPDF,
   onEmailShare,
   isExporting 
@@ -74,43 +75,42 @@ export function ProgressSidebar({
       {/* Resources */}
       <Card className="forest-border-200">
         <CardContent className="p-6">
-          <h4 className="font-semibold forest-text-700 mb-4">Helpful Resources</h4>
+          <h4 className="font-semibold forest-text-700 mb-4">Stage {currentStage} Resources</h4>
           <div className="space-y-3">
-            <a 
-              href="#" 
-              className="block p-3 border forest-border-200 rounded-lg hover:forest-bg-50 transition-colors"
-            >
-              <div className="flex items-start">
-                <img 
-                  src="https://images.unsplash.com/photo-1581092795442-6d2eac52d528?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" 
-                  alt="Green technology lab" 
-                  className="w-8 h-8 rounded object-cover mr-3 mt-1" 
-                />
-                <div className="flex-1">
-                  <h5 className="text-sm font-medium forest-text-700">Clean Energy Job Database</h5>
-                  <p className="text-xs forest-text-500">Browse current opportunities in renewable energy</p>
-                </div>
-                <ExternalLink className="w-4 h-4 forest-text-400 mt-1" />
+            {stageResources.length > 0 ? (
+              stageResources.map((resource) => (
+                <a 
+                  key={resource.id}
+                  href={resource.url} 
+                  className="block p-3 border forest-border-200 rounded-lg hover:forest-bg-50 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="flex items-start">
+                    <img 
+                      src={resource.imageUrl || "https://images.unsplash.com/photo-1581092795442-6d2eac52d528?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60"} 
+                      alt={resource.title} 
+                      className="w-8 h-8 rounded object-cover mr-3 mt-1" 
+                    />
+                    <div className="flex-1">
+                      <h5 className="text-sm font-medium forest-text-700">{resource.title}</h5>
+                      <p className="text-xs forest-text-500">{resource.description}</p>
+                      {resource.category && (
+                        <span className="inline-block mt-1 px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded">
+                          {resource.category}
+                        </span>
+                      )}
+                    </div>
+                    <ExternalLink className="w-4 h-4 forest-text-400 mt-1" />
+                  </div>
+                </a>
+              ))
+            ) : (
+              <div className="text-center forest-text-500 py-4">
+                <p className="text-sm">No resources available for this stage yet.</p>
+                <p className="text-xs mt-1">Check back later for updates!</p>
               </div>
-            </a>
-            
-            <a 
-              href="#" 
-              className="block p-3 border forest-border-200 rounded-lg hover:forest-bg-50 transition-colors"
-            >
-              <div className="flex items-start">
-                <img 
-                  src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" 
-                  alt="Career exploration meeting" 
-                  className="w-8 h-8 rounded object-cover mr-3 mt-1" 
-                />
-                <div className="flex-1">
-                  <h5 className="text-sm font-medium forest-text-700">Education Pathways Guide</h5>
-                  <p className="text-xs forest-text-500">Find degree programs and certifications</p>
-                </div>
-                <ExternalLink className="w-4 h-4 forest-text-400 mt-1" />
-              </div>
-            </a>
+            )}
           </div>
         </CardContent>
       </Card>
