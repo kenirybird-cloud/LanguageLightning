@@ -222,6 +222,14 @@ export default function CareerExplorer() {
                 Help
               </Button>
               <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => window.location.href = '/admin'}
+                className="forest-text-600 hover:forest-text-700 border-forest-300"
+              >
+                Admin Panel
+              </Button>
+              <Button 
                 onClick={handleSaveProgress}
                 className="forest-bg-500 hover:forest-bg-600 text-white"
                 size="sm"
