@@ -8,10 +8,12 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Plus, Edit, Trash2, Save, Settings, Upload, FileText } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Save, Settings, Upload, FileText, Shield, BarChart3 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { SecurityDashboard } from "@/components/security-dashboard";
+import { MarketingDashboard } from "@/components/marketing-dashboard";
 import type { AnchorQuestion, StageResource, InsertAnchorQuestion, InsertStageResource } from "@shared/schema";
 
 export default function Admin() {
@@ -236,7 +238,7 @@ export default function Admin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="settings">
               <Settings className="w-4 h-4 mr-2" />
               Settings
@@ -248,6 +250,14 @@ export default function Admin() {
             <TabsTrigger value="resources">
               <Upload className="w-4 h-4 mr-2" />
               Resources
+            </TabsTrigger>
+            <TabsTrigger value="security">
+              <Shield className="w-4 h-4 mr-2" />
+              Security
+            </TabsTrigger>
+            <TabsTrigger value="marketing">
+              <BarChart3 className="w-4 h-4 mr-2" />
+              Marketing
             </TabsTrigger>
           </TabsList>
 
@@ -599,6 +609,16 @@ export default function Admin() {
                 </CardContent>
               </Card>
             </div>
+          </TabsContent>
+
+          {/* Security Dashboard Tab */}
+          <TabsContent value="security">
+            <SecurityDashboard />
+          </TabsContent>
+
+          {/* Marketing Dashboard Tab */}
+          <TabsContent value="marketing">
+            <MarketingDashboard />
           </TabsContent>
         </Tabs>
       </div>
