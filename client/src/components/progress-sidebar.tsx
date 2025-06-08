@@ -2,8 +2,11 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Check, FileDown, Mail, ExternalLink, Eye, TrendingUp } from "lucide-react";
+import { Check, FileDown, Mail, ExternalLink, Eye, TrendingUp, Trophy, MessageSquare, CreditCard } from "lucide-react";
 import { ResponseViewer } from "@/components/response-viewer";
+import { AchievementsPanel } from "@/components/achievements-panel";
+import { DiscordIntegration } from "@/components/discord-integration";
+import { PaymentModal } from "@/components/payment-modal";
 import type { CareerSession, StageResource, StageResponse, AnchorQuestion } from "@shared/schema";
 
 interface ProgressSidebarProps {
@@ -32,21 +35,43 @@ export function ProgressSidebar({
   isExporting 
 }: ProgressSidebarProps) {
   const [activeTab, setActiveTab] = useState("progress");
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  
+  // Check if user has paid for premium features
+  const hasPremiumAccess = () => {
+    return localStorage.getItem('payment-plan') !== null;
+  };
+
+  const handlePaymentSuccess = () => {
+    // Refresh the page to unlock premium features
+    window.location.reload();
+  };
   
   return (
     <div className="space-y-6">
       {/* Tab Navigation */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="progress">Progress</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="progress">
+            <TrendingUp className="w-3 h-3 mr-1" />
+            Progress
+          </TabsTrigger>
           <TabsTrigger value="responses" className="relative">
-            <Eye className="w-4 h-4 mr-2" />
+            <Eye className="w-3 h-3 mr-1" />
             Responses
             {responses.length > 0 && (
-              <span className="ml-1 bg-green-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+              <span className="ml-1 bg-green-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center text-[10px]">
                 {responses.length}
               </span>
             )}
+          </TabsTrigger>
+          <TabsTrigger value="achievements">
+            <Trophy className="w-3 h-3 mr-1" />
+            Badges
+          </TabsTrigger>
+          <TabsTrigger value="community">
+            <MessageSquare className="w-3 h-3 mr-1" />
+            Community
           </TabsTrigger>
         </TabsList>
 
@@ -186,7 +211,69 @@ export function ProgressSidebar({
             showAllStages={true}
           />
         </TabsContent>
+
+        <TabsContent value="achievements">
+          {hasPremiumAccess() ? (
+            <AchievementsPanel
+              session={session}
+              responses={responses}
+              completedStages={completedStages}
+              currentStage={currentStage}
+            />
+          ) : (
+            <Card className="forest-border-200">
+              <CardContent className="p-6 text-center">
+                <Trophy className="w-12 h-12 forest-text-300 mx-auto mb-4" />
+                <h3 className="font-semibold forest-text-700 mb-2">Unlock Achievement System</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  Track your progress, earn milestone badges, and celebrate your career exploration journey with our gamified achievement system.
+                </p>
+                <Button 
+                  onClick={() => setShowPaymentModal(true)}
+                  className="forest-bg-500 hover:forest-bg-600 text-white"
+                >
+                  <CreditCard className="w-4 h-4 mr-2" />
+                  Unlock Premium Features
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        <TabsContent value="community">
+          {hasPremiumAccess() ? (
+            <DiscordIntegration
+              session={session}
+              responses={responses}
+              completedStages={completedStages}
+            />
+          ) : (
+            <Card className="forest-border-200">
+              <CardContent className="p-6 text-center">
+                <MessageSquare className="w-12 h-12 forest-text-300 mx-auto mb-4" />
+                <h3 className="font-semibold forest-text-700 mb-2">Join Our Community</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  Connect with other green career explorers, share insights, and get support from our Discord community.
+                </p>
+                <Button 
+                  onClick={() => setShowPaymentModal(true)}
+                  className="forest-bg-500 hover:forest-bg-600 text-white"
+                >
+                  <CreditCard className="w-4 h-4 mr-2" />
+                  Unlock Community Access
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
       </Tabs>
+
+      {/* Payment Modal */}
+      <PaymentModal
+        open={showPaymentModal}
+        onOpenChange={setShowPaymentModal}
+        onPaymentSuccess={handlePaymentSuccess}
+      />
     </div>
   );
 }
