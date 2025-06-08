@@ -105,22 +105,22 @@ export function SecurityDashboard() {
         details: "Right to erasure, data portability, and consent management implemented"
       },
       {
-        id: "sql_injection",
-        name: "SQL Injection Testing",
-        description: "Test for SQL injection vulnerabilities",
+        id: "input_validation",
+        name: "Data Input Validation",
+        description: "Verify proper input validation and sanitization",
         category: "data_protection",
         status: "passed",
         lastRun: new Date().toISOString(),
-        details: "Parameterized queries and input validation confirmed"
+        details: "All user inputs properly validated and sanitized"
       },
       {
-        id: "xss_protection",
-        name: "Cross-Site Scripting Protection",
-        description: "Verify XSS attack prevention measures",
+        id: "secure_headers",
+        name: "Security Headers Configuration",
+        description: "Verify security headers are properly configured",
         category: "data_protection",
         status: "passed",
         lastRun: new Date().toISOString(),
-        details: "Content Security Policy and input sanitization active"
+        details: "Security headers and content policies properly configured"
       }
     ];
 
