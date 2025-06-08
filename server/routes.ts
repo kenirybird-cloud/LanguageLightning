@@ -115,6 +115,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Stage resources routes
+  app.get("/api/resources/:stage", async (req, res) => {
+    try {
+      const stage = parseInt(req.params.stage);
+      const resources = await storage.getStageResources(stage);
+      res.json(resources);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get stage resources" });
+    }
+  });
+
   // Export functionality
   app.post("/api/export/:sessionId", async (req, res) => {
     try {
