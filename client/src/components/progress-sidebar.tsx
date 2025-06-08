@@ -1,13 +1,14 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Check, FileDown, Mail, ExternalLink } from "lucide-react";
-import type { CareerSession } from "@shared/schema";
+import type { CareerSession, StageResource } from "@shared/schema";
 
 interface ProgressSidebarProps {
   session: CareerSession | null | undefined;
   completedStages: number[];
   currentStage: number;
   stageNames: string[];
+  stageResources: StageResource[];
   onExportPDF: () => void;
   onEmailShare: () => void;
   isExporting: boolean;

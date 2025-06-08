@@ -24,6 +24,7 @@ export default function CareerExplorer() {
     themes,
     questions,
     responses,
+    stageResources,
     updateSession,
     createResponse,
     isLoading
@@ -293,6 +294,7 @@ export default function CareerExplorer() {
             completedStages={completedStages}
             currentStage={currentStage}
             stageNames={stageNames}
+            stageResources={stageResources || []}
             onExportPDF={handleExportPDF}
             onEmailShare={handleEmailShare}
             isExporting={false}

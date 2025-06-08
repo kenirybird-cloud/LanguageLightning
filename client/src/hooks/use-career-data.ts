@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import type { CareerSession, CareerTheme, AnchorQuestion, StageResponse, InsertCareerSession, InsertStageResponse } from "@shared/schema";
+import type { CareerSession, CareerTheme, AnchorQuestion, StageResponse, StageResource, InsertCareerSession, InsertStageResponse } from "@shared/schema";
 
 export function useCareerData(sessionId: string, currentStage: number) {
   const queryClient = useQueryClient();
@@ -70,6 +70,18 @@ export function useCareerData(sessionId: string, currentStage: number) {
     enabled: !!sessionId,
   });
 
+  // Get resources for current stage
+  const { data: stageResources, isLoading: resourcesLoading } = useQuery<StageResource[]>({
+    queryKey: ["/api/resources", currentStage],
+    queryFn: async () => {
+      const response = await fetch(`/api/resources/${currentStage}`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch stage resources");
+      }
+      return await response.json();
+    },
+  });
+
   // Update session mutation
   const updateSession = useMutation({
     mutationFn: async (updates: Partial<InsertCareerSession>) => {
@@ -97,8 +109,9 @@ export function useCareerData(sessionId: string, currentStage: number) {
     themes,
     questions,
     responses,
+    stageResources,
     updateSession,
     createResponse,
-    isLoading: sessionLoading || themesLoading || questionsLoading || responsesLoading,
+    isLoading: sessionLoading || themesLoading || questionsLoading || responsesLoading || resourcesLoading,
   };
 }
