@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(124, 45%, 32%);
+  --primary-foreground: hsl(124, 45%, 98%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Forest theme colors */
+  --forest-50: hsl(120, 20%, 98%);
+  --forest-100: hsl(120, 30%, 95%);
+  --forest-200: hsl(120, 25%, 85%);
+  --forest-300: hsl(120, 30%, 75%);
+  --forest-400: hsl(124, 30%, 45%);
+  --forest-500: hsl(124, 45%, 32%);
+  --forest-600: hsl(124, 55%, 25%);
+  --forest-700: hsl(124, 65%, 20%);
+  --forest-800: hsl(124, 75%, 15%);
+  --forest-900: hsl(124, 85%, 10%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(124, 45%, 40%);
+  --primary-foreground: hsl(124, 45%, 98%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* Forest theme colors for dark mode */
+  --forest-50: hsl(124, 85%, 10%);
+  --forest-100: hsl(124, 75%, 15%);
+  --forest-200: hsl(124, 65%, 20%);
+  --forest-300: hsl(124, 55%, 25%);
+  --forest-400: hsl(124, 45%, 35%);
+  --forest-500: hsl(124, 45%, 40%);
+  --forest-600: hsl(124, 30%, 50%);
+  --forest-700: hsl(120, 30%, 75%);
+  --forest-800: hsl(120, 25%, 85%);
+  --forest-900: hsl(120, 20%, 95%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .forest-bg-50 { background-color: var(--forest-50); }
+  .forest-bg-100 { background-color: var(--forest-100); }
+  .forest-bg-200 { background-color: var(--forest-200); }
+  .forest-bg-300 { background-color: var(--forest-300); }
+  .forest-bg-400 { background-color: var(--forest-400); }
+  .forest-bg-500 { background-color: var(--forest-500); }
+  .forest-bg-600 { background-color: var(--forest-600); }
+  .forest-bg-700 { background-color: var(--forest-700); }
+  .forest-bg-800 { background-color: var(--forest-800); }
+  .forest-bg-900 { background-color: var(--forest-900); }
+  
+  .forest-text-50 { color: var(--forest-50); }
+  .forest-text-100 { color: var(--forest-100); }
+  .forest-text-200 { color: var(--forest-200); }
+  .forest-text-300 { color: var(--forest-300); }
+  .forest-text-400 { color: var(--forest-400); }
+  .forest-text-500 { color: var(--forest-500); }
+  .forest-text-600 { color: var(--forest-600); }
+  .forest-text-700 { color: var(--forest-700); }
+  .forest-text-800 { color: var(--forest-800); }
+  .forest-text-900 { color: var(--forest-900); }
+  
+  .forest-border-200 { border-color: var(--forest-200); }
+  .forest-border-300 { border-color: var(--forest-300); }
+  .forest-border-400 { border-color: var(--forest-400); }
+  .forest-border-500 { border-color: var(--forest-500); }
+}
