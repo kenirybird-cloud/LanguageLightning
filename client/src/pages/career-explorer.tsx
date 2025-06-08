@@ -329,6 +329,8 @@ export default function CareerExplorer() {
             currentStage={currentStage}
             stageNames={stageNames}
             stageResources={stageResources || []}
+            responses={responses || []}
+            questions={questions || []}
             onExportPDF={handleExportPDF}
             onEmailShare={handleEmailShare}
             isExporting={false}
