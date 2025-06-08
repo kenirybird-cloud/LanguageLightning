@@ -50,6 +50,18 @@ export const stageResponses = pgTable("stage_responses", {
   createdAt: text("created_at").notNull(),
 });
 
+export const stageResources = pgTable("stage_resources", {
+  id: serial("id").primaryKey(),
+  stage: integer("stage").notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  url: text("url").notNull(),
+  imageUrl: text("image_url"),
+  category: text("category").notNull(),
+  tags: text("tags").array().default([]),
+  isActive: boolean("is_active").default(true),
+});
+
 export const insertCareerSessionSchema = createInsertSchema(careerSessions).omit({
   id: true,
   createdAt: true,
@@ -69,6 +81,10 @@ export const insertStageResponseSchema = createInsertSchema(stageResponses).omit
   createdAt: true,
 });
 
+export const insertStageResourceSchema = createInsertSchema(stageResources).omit({
+  id: true,
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -84,3 +100,5 @@ export type AnchorQuestion = typeof anchorQuestions.$inferSelect;
 export type InsertAnchorQuestion = z.infer<typeof insertAnchorQuestionSchema>;
 export type StageResponse = typeof stageResponses.$inferSelect;
 export type InsertStageResponse = z.infer<typeof insertStageResponseSchema>;
+export type StageResource = typeof stageResources.$inferSelect;
+export type InsertStageResource = z.infer<typeof insertStageResourceSchema>;

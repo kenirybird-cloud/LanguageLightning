@@ -1,4 +1,4 @@
-import { users, careerSessions, careerThemes, anchorQuestions, stageResponses, type User, type InsertUser, type CareerSession, type InsertCareerSession, type CareerTheme, type InsertCareerTheme, type AnchorQuestion, type InsertAnchorQuestion, type StageResponse, type InsertStageResponse } from "@shared/schema";
+import { users, careerSessions, careerThemes, anchorQuestions, stageResponses, stageResources, type User, type InsertUser, type CareerSession, type InsertCareerSession, type CareerTheme, type InsertCareerTheme, type AnchorQuestion, type InsertAnchorQuestion, type StageResponse, type InsertStageResponse, type StageResource, type InsertStageResource } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -18,6 +18,9 @@ export interface IStorage {
   
   getStageResponses(sessionId: string, stage?: number): Promise<StageResponse[]>;
   createStageResponse(response: InsertStageResponse): Promise<StageResponse>;
+  
+  getStageResources(stage: number): Promise<StageResource[]>;
+  createStageResource(resource: InsertStageResource): Promise<StageResource>;
 }
 
 export class MemStorage implements IStorage {
@@ -26,10 +29,12 @@ export class MemStorage implements IStorage {
   private careerThemes: Map<number, CareerTheme>;
   private anchorQuestions: Map<number, AnchorQuestion>;
   private stageResponses: Map<number, StageResponse>;
+  private stageResources: Map<number, StageResource>;
   private currentUserId: number;
   private currentThemeId: number;
   private currentQuestionId: number;
   private currentResponseId: number;
+  private currentResourceId: number;
 
   constructor() {
     this.users = new Map();
@@ -37,10 +42,12 @@ export class MemStorage implements IStorage {
     this.careerThemes = new Map();
     this.anchorQuestions = new Map();
     this.stageResponses = new Map();
+    this.stageResources = new Map();
     this.currentUserId = 1;
     this.currentThemeId = 1;
     this.currentQuestionId = 1;
     this.currentResponseId = 1;
+    this.currentResourceId = 1;
     
     this.initializeDefaultData();
   }
@@ -113,6 +120,163 @@ export class MemStorage implements IStorage {
     ];
 
     questions.forEach(question => this.createAnchorQuestion(question));
+
+    // Initialize stage resources with default content for each stage
+    const resources: InsertStageResource[] = [
+      // Stage 1: Values & Interests
+      {
+        stage: 1,
+        title: "Values Assessment Tool",
+        description: "Interactive assessment to identify your core environmental values and interests",
+        url: "#values-assessment",
+        imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "assessment",
+        tags: ["values", "self-reflection", "sustainability"],
+        isActive: true,
+      },
+      {
+        stage: 1,
+        title: "Environmental Career Personality Quiz",
+        description: "Discover which environmental career paths match your personality type",
+        url: "#personality-quiz",
+        imageUrl: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "quiz",
+        tags: ["personality", "career-match", "assessment"],
+        isActive: true,
+      },
+      // Stage 2: Skills Assessment
+      {
+        stage: 2,
+        title: "Green Skills Inventory",
+        description: "Comprehensive assessment of your environmental and technical skills",
+        url: "#skills-inventory",
+        imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "assessment",
+        tags: ["skills", "technical", "green-tech"],
+        isActive: true,
+      },
+      {
+        stage: 2,
+        title: "Skills Gap Analysis Tool",
+        description: "Identify skills you need to develop for your target environmental career",
+        url: "#gap-analysis",
+        imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "planning",
+        tags: ["gap-analysis", "development", "career-planning"],
+        isActive: true,
+      },
+      // Stage 3: Career Themes
+      {
+        stage: 3,
+        title: "Clean Energy Job Database",
+        description: "Browse current opportunities in renewable energy and clean technology",
+        url: "#energy-jobs",
+        imageUrl: "https://images.unsplash.com/photo-1581092795442-6d2eac52d528?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "jobs",
+        tags: ["renewable-energy", "job-search", "clean-tech"],
+        isActive: true,
+      },
+      {
+        stage: 3,
+        title: "Sustainability Sectors Guide",
+        description: "Comprehensive overview of different environmental career sectors",
+        url: "#sectors-guide",
+        imageUrl: "https://images.unsplash.com/photo-1569163139394-de4e4f43e4e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "guide",
+        tags: ["sectors", "overview", "career-paths"],
+        isActive: true,
+      },
+      // Stage 4: Education Paths
+      {
+        stage: 4,
+        title: "Green Degree Programs Directory",
+        description: "Find environmental and sustainability degree programs worldwide",
+        url: "#degree-programs",
+        imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "education",
+        tags: ["degrees", "universities", "programs"],
+        isActive: true,
+      },
+      {
+        stage: 4,
+        title: "Professional Certifications Guide",
+        description: "Environmental certifications and professional development opportunities",
+        url: "#certifications",
+        imageUrl: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "certification",
+        tags: ["certifications", "professional-development", "credentials"],
+        isActive: true,
+      },
+      // Stage 5: Industry Sectors
+      {
+        stage: 5,
+        title: "Industry Sector Analysis",
+        description: "Deep dive into specific environmental industry sectors and trends",
+        url: "#industry-analysis",
+        imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "analysis",
+        tags: ["industry", "trends", "market-analysis"],
+        isActive: true,
+      },
+      {
+        stage: 5,
+        title: "Company Research Tool",
+        description: "Research environmental companies and organizations in your area of interest",
+        url: "#company-research",
+        imageUrl: "https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "research",
+        tags: ["companies", "employers", "organizations"],
+        isActive: true,
+      },
+      // Stage 6: Experience Planning
+      {
+        stage: 6,
+        title: "Internship Finder",
+        description: "Find environmental internships and volunteer opportunities",
+        url: "#internships",
+        imageUrl: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "experience",
+        tags: ["internships", "volunteer", "experience"],
+        isActive: true,
+      },
+      {
+        stage: 6,
+        title: "Project Portfolio Builder",
+        description: "Build a portfolio of environmental projects to showcase your skills",
+        url: "#portfolio-builder",
+        imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "portfolio",
+        tags: ["portfolio", "projects", "showcase"],
+        isActive: true,
+      },
+      // Stage 7: Action Plan
+      {
+        stage: 7,
+        title: "Career Action Plan Template",
+        description: "Step-by-step template to create your environmental career action plan",
+        url: "#action-plan",
+        imageUrl: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "planning",
+        tags: ["action-plan", "goals", "career-strategy"],
+        isActive: true,
+      },
+      {
+        stage: 7,
+        title: "Professional Network Builder",
+        description: "Connect with environmental professionals and build your network",
+        url: "#networking",
+        imageUrl: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60",
+        category: "networking",
+        tags: ["networking", "professionals", "connections"],
+        isActive: true,
+      },
+    ];
+
+    resources.forEach(resource => {
+      const id = this.currentResourceId++;
+      const stageResource: StageResource = { id, ...resource };
+      this.stageResources.set(id, stageResource);
+    });
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -206,6 +370,19 @@ export class MemStorage implements IStorage {
     };
     this.stageResponses.set(id, stageResponse);
     return stageResponse;
+  }
+
+  async getStageResources(stage: number): Promise<StageResource[]> {
+    return Array.from(this.stageResources.values()).filter(
+      resource => resource.stage === stage && resource.isActive
+    );
+  }
+
+  async createStageResource(resource: InsertStageResource): Promise<StageResource> {
+    const id = this.currentResourceId++;
+    const stageResource: StageResource = { id, ...resource };
+    this.stageResources.set(id, stageResource);
+    return stageResource;
   }
 }
 
