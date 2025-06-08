@@ -8,12 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Plus, Edit, Trash2, Save, Settings, Upload, FileText, Shield, BarChart3 } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Save, Settings, Upload, FileText, Shield, BarChart3, Bell } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { SecurityDashboard } from "@/components/security-dashboard";
 import { MarketingDashboard } from "@/components/marketing-dashboard";
+import { UserEngagement } from "@/components/user-engagement";
 import type { AnchorQuestion, StageResource, InsertAnchorQuestion, InsertStageResource } from "@shared/schema";
 
 export default function Admin() {
@@ -238,7 +239,7 @@ export default function Admin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="settings">
               <Settings className="w-4 h-4 mr-2" />
               Settings
@@ -258,6 +259,10 @@ export default function Admin() {
             <TabsTrigger value="marketing">
               <BarChart3 className="w-4 h-4 mr-2" />
               Marketing
+            </TabsTrigger>
+            <TabsTrigger value="engagement">
+              <Bell className="w-4 h-4 mr-2" />
+              Engagement
             </TabsTrigger>
           </TabsList>
 
@@ -619,6 +624,11 @@ export default function Admin() {
           {/* Marketing Dashboard Tab */}
           <TabsContent value="marketing">
             <MarketingDashboard />
+          </TabsContent>
+
+          {/* User Engagement Tab */}
+          <TabsContent value="engagement">
+            <UserEngagement />
           </TabsContent>
         </Tabs>
       </div>
