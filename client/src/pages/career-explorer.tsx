@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { StageNavigation } from "@/components/stage-navigation";
 import { ThemeCards } from "@/components/theme-cards";
 import { AnchorQuestions } from "@/components/anchor-questions";
+import { ResponseForm } from "@/components/response-form";
 import { ProgressSidebar } from "@/components/progress-sidebar";
 import { useCareerData } from "@/hooks/use-career-data";
 import { generatePDF } from "@/lib/pdf-export";
@@ -49,6 +50,16 @@ export default function CareerExplorer() {
     "Action Plan"
   ];
 
+  const stageDescriptions = [
+    "Identify your core environmental values and what motivates you to pursue sustainable career paths.",
+    "Assess your current skills and identify areas for development in environmental and technical competencies.",
+    "Explore different environmental career themes and discover which sectors align with your interests.",
+    "Research education pathways, degree programs, and certifications needed for your chosen career direction.",
+    "Dive deep into specific industry sectors and understand market trends and opportunities.",
+    "Plan hands-on experiences through internships, projects, and volunteer opportunities.",
+    "Create a concrete action plan with goals, timelines, and next steps for your green career journey."
+  ];
+
   const completedStages = session?.completedStages || [];
   const progressPercentage = (completedStages.length / 7) * 100;
 
@@ -79,15 +90,29 @@ export default function CareerExplorer() {
       : [...selectedQuestions, questionId];
     
     setSelectedQuestions(newSelectedQuestions);
+  };
 
-    // Create or update response
-    await createResponse.mutateAsync({
-      sessionId,
-      stage: currentStage,
-      questionId,
-      response: "selected",
-      responseData: { selected: newSelectedQuestions.includes(questionId) }
-    });
+  const handleSaveResponse = async (questionId: number, response: string, notes: string[]) => {
+    try {
+      await createResponse.mutateAsync({
+        sessionId,
+        stage: currentStage,
+        questionId,
+        response,
+        responseData: { notes, timestamp: new Date().toISOString() }
+      });
+      
+      toast({
+        title: "Response Saved",
+        description: "Your exploration response has been saved successfully.",
+      });
+    } catch (error) {
+      toast({
+        title: "Save Failed",
+        description: "There was an error saving your response. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleSaveProgress = async () => {
@@ -259,7 +284,7 @@ export default function CareerExplorer() {
                       Stage {currentStage}: {stageNames[currentStage - 1]}
                     </h3>
                     <p className="forest-text-600">
-                      Explore different environmental career themes and discover which sectors align with your interests and values.
+                      {stageDescriptions[currentStage - 1]}
                     </p>
                   </div>
                   <div className="ml-4 flex-shrink-0">
@@ -285,6 +310,15 @@ export default function CareerExplorer() {
               questions={questions || []}
               selectedQuestions={selectedQuestions}
               onQuestionSelection={handleQuestionSelection}
+            />
+
+            {/* Response Form */}
+            <ResponseForm
+              questions={questions || []}
+              selectedQuestions={selectedQuestions}
+              responses={responses || []}
+              onSaveResponse={handleSaveResponse}
+              currentStage={currentStage}
             />
           </div>
 
