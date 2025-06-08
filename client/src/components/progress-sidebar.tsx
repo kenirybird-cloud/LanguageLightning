@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Check, FileDown, Mail, ExternalLink, Eye } from "lucide-react";
+import { Check, FileDown, Mail, ExternalLink, Eye, TrendingUp } from "lucide-react";
 import { ResponseViewer } from "@/components/response-viewer";
 import type { CareerSession, StageResource, StageResponse, AnchorQuestion } from "@shared/schema";
 
@@ -142,8 +142,19 @@ export function ProgressSidebar({
                     onClick={() => window.location.href = `/stage/${currentStage + 1}`}
                     disabled={currentStage >= 7}
                   >
-                    Continue to Next Stage
+                    {currentStage >= 7 ? 'Journey Complete!' : 'Continue to Next Stage'}
                   </Button>
+                  
+                  {responses.length > 0 && (
+                    <Button 
+                      variant="outline"
+                      className="w-full forest-border-300 hover:forest-bg-50 forest-text-700"
+                      onClick={() => window.location.href = '/dashboard'}
+                    >
+                      <TrendingUp className="w-4 h-4 mr-2" />
+                      View Results Dashboard
+                    </Button>
+                  )}
                   <Button 
                     variant="outline"
                     className="w-full forest-border-300 hover:forest-bg-50 forest-text-700"
