@@ -10,6 +10,7 @@ import CareerExplorer from "@/pages/career-explorer";
 import Dashboard from "@/pages/dashboard";
 import Admin from "@/pages/admin";
 import SimpleAdmin from "@/pages/simple-admin";
+import CleanCareer from "@/pages/clean-career";
 
 function Router() {
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -32,7 +33,8 @@ function Router() {
 
   return (
     <Switch>
-      <Route path="/" component={CareerExplorer} />
+      <Route path="/" component={CleanCareer} />
+      <Route path="/full" component={CareerExplorer} />
       <Route path="/stage/:stageId" component={CareerExplorer} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={Admin} />
