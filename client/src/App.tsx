@@ -8,6 +8,7 @@ import { OnboardingFlow } from "@/components/onboarding-flow";
 import NotFound from "@/pages/not-found";
 import CareerExplorer from "@/pages/career-explorer";
 import Dashboard from "@/pages/dashboard";
+import Admin from "@/pages/admin";
 
 function Router() {
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/" component={CareerExplorer} />
       <Route path="/stage/:stageId" component={CareerExplorer} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

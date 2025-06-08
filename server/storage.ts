@@ -20,7 +20,13 @@ export interface IStorage {
   createStageResponse(response: InsertStageResponse): Promise<StageResponse>;
   
   getStageResources(stage: number): Promise<StageResource[]>;
+  getAllStageResources(): Promise<StageResource[]>;
   createStageResource(resource: InsertStageResource): Promise<StageResource>;
+  updateStageResource(id: number, updates: Partial<InsertStageResource>): Promise<StageResource | undefined>;
+  deleteStageResource(id: number): Promise<boolean>;
+  
+  updateAnchorQuestion(id: number, updates: Partial<InsertAnchorQuestion>): Promise<AnchorQuestion | undefined>;
+  deleteAnchorQuestion(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -380,9 +386,58 @@ export class MemStorage implements IStorage {
 
   async createStageResource(resource: InsertStageResource): Promise<StageResource> {
     const id = this.currentResourceId++;
-    const stageResource: StageResource = { id, ...resource };
+    const stageResource: StageResource = { 
+      id, 
+      ...resource,
+      imageUrl: resource.imageUrl || null,
+      tags: resource.tags || null,
+      isActive: resource.isActive !== undefined ? resource.isActive : true
+    };
     this.stageResources.set(id, stageResource);
     return stageResource;
+  }
+
+  async getAllStageResources(): Promise<StageResource[]> {
+    return Array.from(this.stageResources.values());
+  }
+
+  async updateStageResource(id: number, updates: Partial<InsertStageResource>): Promise<StageResource | undefined> {
+    const existing = this.stageResources.get(id);
+    if (!existing) return undefined;
+
+    const updated: StageResource = {
+      ...existing,
+      ...updates,
+      imageUrl: updates.imageUrl !== undefined ? updates.imageUrl : existing.imageUrl,
+      tags: updates.tags !== undefined ? updates.tags : existing.tags,
+      isActive: updates.isActive !== undefined ? updates.isActive : existing.isActive
+    };
+    this.stageResources.set(id, updated);
+    return updated;
+  }
+
+  async deleteStageResource(id: number): Promise<boolean> {
+    return this.stageResources.delete(id);
+  }
+
+  async updateAnchorQuestion(id: number, updates: Partial<InsertAnchorQuestion>): Promise<AnchorQuestion | undefined> {
+    const existing = this.anchorQuestions.get(id);
+    if (!existing) return undefined;
+
+    const updated: AnchorQuestion = {
+      ...existing,
+      ...updates,
+      description: updates.description !== undefined ? updates.description : existing.description,
+      tags: updates.tags !== undefined ? updates.tags : existing.tags,
+      isActive: updates.isActive !== undefined ? updates.isActive : existing.isActive,
+      themeId: updates.themeId !== undefined ? updates.themeId : existing.themeId
+    };
+    this.anchorQuestions.set(id, updated);
+    return updated;
+  }
+
+  async deleteAnchorQuestion(id: number): Promise<boolean> {
+    return this.anchorQuestions.delete(id);
   }
 }
 
