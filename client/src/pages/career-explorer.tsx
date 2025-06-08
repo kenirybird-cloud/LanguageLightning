@@ -224,10 +224,10 @@ export default function CareerExplorer() {
               <Button 
                 variant="outline" 
                 size="sm" 
-                onClick={() => window.location.href = '/admin'}
+                onClick={() => window.open('/admin', '_blank')}
                 className="forest-text-600 hover:forest-text-700 border-forest-300"
               >
-                Admin Panel
+                Settings
               </Button>
               <Button 
                 onClick={handleSaveProgress}
