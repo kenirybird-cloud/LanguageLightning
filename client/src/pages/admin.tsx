@@ -12,9 +12,7 @@ import { ArrowLeft, Plus, Edit, Trash2, Save, Settings, Upload, FileText, Shield
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { SecurityDashboard } from "@/components/security-dashboard";
-import { MarketingDashboard } from "@/components/marketing-dashboard";
-import { UserEngagement } from "@/components/user-engagement";
+import { SimpleDashboard } from "@/components/simple-dashboard";
 import type { AnchorQuestion, StageResource, InsertAnchorQuestion, InsertStageResource } from "@shared/schema";
 
 export default function Admin() {
@@ -252,9 +250,9 @@ export default function Admin() {
               <Upload className="w-4 h-4 mr-2" />
               Resources
             </TabsTrigger>
-            <TabsTrigger value="security">
+            <TabsTrigger value="compliance">
               <Shield className="w-4 h-4 mr-2" />
-              Security
+              Compliance
             </TabsTrigger>
             <TabsTrigger value="marketing">
               <BarChart3 className="w-4 h-4 mr-2" />
@@ -616,8 +614,8 @@ export default function Admin() {
             </div>
           </TabsContent>
 
-          {/* Security Dashboard Tab */}
-          <TabsContent value="security">
+          {/* Compliance Dashboard Tab */}
+          <TabsContent value="compliance">
             <SecurityDashboard />
           </TabsContent>
 
