@@ -71,7 +71,7 @@ export default function Admin() {
 
   const updateQuestionMutation = useMutation({
     mutationFn: async ({ id, data }: { id: number; data: Partial<InsertAnchorQuestion> }) => {
-      const response = await apiRequest(`/api/questions/${id}`, {
+      const response = await fetch(`/api/questions/${id}`, {
         method: "PUT",
         body: JSON.stringify(data),
         headers: { "Content-Type": "application/json" }
@@ -87,7 +87,7 @@ export default function Admin() {
 
   const deleteQuestionMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest(`/api/questions/${id}`, { method: "DELETE" });
+      await fetch(`/api/questions/${id}`, { method: "DELETE" });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/questions'] });
@@ -98,7 +98,7 @@ export default function Admin() {
   // Mutations for resources
   const createResourceMutation = useMutation({
     mutationFn: async (data: InsertStageResource) => {
-      const response = await apiRequest("/api/resources", {
+      const response = await fetch("/api/resources", {
         method: "POST",
         body: JSON.stringify(data),
         headers: { "Content-Type": "application/json" }
@@ -114,7 +114,7 @@ export default function Admin() {
 
   const updateResourceMutation = useMutation({
     mutationFn: async ({ id, data }: { id: number; data: Partial<InsertStageResource> }) => {
-      const response = await apiRequest(`/api/resources/${id}`, {
+      const response = await fetch(`/api/resources/${id}`, {
         method: "PUT",
         body: JSON.stringify(data),
         headers: { "Content-Type": "application/json" }
@@ -130,7 +130,7 @@ export default function Admin() {
 
   const deleteResourceMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest(`/api/resources/${id}`, { method: "DELETE" });
+      await fetch(`/api/resources/${id}`, { method: "DELETE" });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/resources/all'] });

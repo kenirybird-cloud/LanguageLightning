@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCareerSessionSchema, insertStageResponseSchema } from "@shared/schema";
+import { insertCareerSessionSchema, insertStageResponseSchema, insertAnchorQuestionSchema, insertStageResourceSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -123,6 +123,111 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(resources);
     } catch (error) {
       res.status(500).json({ message: "Failed to get stage resources" });
+    }
+  });
+
+  // Admin API Routes
+  
+  // Get all resources (for admin)
+  app.get('/api/resources/all', async (req, res) => {
+    try {
+      const resources = await storage.getAllStageResources();
+      res.json(resources);
+    } catch (error) {
+      console.error('Error fetching all resources:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Create new resource
+  app.post('/api/resources', async (req, res) => {
+    try {
+      const result = insertStageResourceSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ message: 'Invalid resource data', errors: result.error.errors });
+      }
+      
+      const resource = await storage.createStageResource(result.data);
+      res.json(resource);
+    } catch (error) {
+      console.error('Error creating resource:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Update resource
+  app.put('/api/resources/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const resource = await storage.updateStageResource(id, req.body);
+      if (!resource) {
+        return res.status(404).json({ message: 'Resource not found' });
+      }
+      res.json(resource);
+    } catch (error) {
+      console.error('Error updating resource:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Delete resource
+  app.delete('/api/resources/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deleteStageResource(id);
+      if (!success) {
+        return res.status(404).json({ message: 'Resource not found' });
+      }
+      res.json({ message: 'Resource deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting resource:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Create new question
+  app.post('/api/questions', async (req, res) => {
+    try {
+      const result = insertAnchorQuestionSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ message: 'Invalid question data', errors: result.error.errors });
+      }
+      
+      const question = await storage.createAnchorQuestion(result.data);
+      res.json(question);
+    } catch (error) {
+      console.error('Error creating question:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Update question
+  app.put('/api/questions/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const question = await storage.updateAnchorQuestion(id, req.body);
+      if (!question) {
+        return res.status(404).json({ message: 'Question not found' });
+      }
+      res.json(question);
+    } catch (error) {
+      console.error('Error updating question:', error);
+      res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
+  // Delete question
+  app.delete('/api/questions/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deleteAnchorQuestion(id);
+      if (!success) {
+        return res.status(404).json({ message: 'Question not found' });
+      }
+      res.json({ message: 'Question deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting question:', error);
+      res.status(500).json({ message: 'Internal server error' });
     }
   });
 
