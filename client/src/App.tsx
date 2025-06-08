@@ -9,6 +9,7 @@ import NotFound from "@/pages/not-found";
 import CareerExplorer from "@/pages/career-explorer";
 import Dashboard from "@/pages/dashboard";
 import Admin from "@/pages/admin";
+import SimpleAdmin from "@/pages/simple-admin";
 
 function Router() {
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/stage/:stageId" component={CareerExplorer} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/admin" component={Admin} />
+      <Route path="/manage" component={SimpleAdmin} />
       <Route component={NotFound} />
     </Switch>
   );
